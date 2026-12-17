@@ -10,6 +10,8 @@ on:
 jobs:
   build-uefi:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -436,6 +438,53 @@ jobs:
               pbm_c.write_text(ctxt)
           assert pbm_c.read_text().count("ShengTryBootFromAllFs") == 3, "Failed to patch PlatformBootManager.c!"
 
+          # 4c. Fix SM8550-AB/AC processor model strings (upstream has AB/AC @GHz swapped)
+          kailua_inc = Path("uefi-src/Silicon/Qualcomm/KailuaPkg/KailuaPkg.dsc.inc")
+          kt = kailua_inc.read_text().replace("\r\n", "\n")
+          old_k = (
+              '!if $(SOC_TYPE) == 0\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 2 @ 3.36 GHz"\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8550-AB"\n'
+              '!elseif $(SOC_TYPE) == 1\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 2 @ 3.19 GHz"\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8550-AC"\n'
+              '!endif'
+          )
+          new_k = (
+              '!if $(SOC_TYPE) == 0\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 2 @ 3.19 GHz"\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8550-AB"\n'
+              '!elseif $(SOC_TYPE) == 1\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 2 @ 3.36 GHz"\n'
+              '  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8550-AC"\n'
+              '!endif'
+          )
+          if old_k in kt:
+              kailua_inc.write_text(kt.replace(old_k, new_k, 1))
+              print("Fixed SM8550-AB/AC processor model strings in KailuaPkg.dsc.inc")
+          elif new_k in kt:
+              print("KailuaPkg.dsc.inc already fixed")
+          else:
+              raise SystemExit("KailuaPkg.dsc.inc: SM8550 model block not found")
+
+          # 5b. Force SMBIOS Type 4 CPU MaxSpeed/CurrentSpeed to 3187 MHz after PlatformUpdate
+          #     (EFIClock on SM8550 reports 2925 MHz, which is what Windows shows as base speed)
+          sb_c = Path("uefi-src/Silicon/Silicium/SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTable.c")
+          sbt = sb_c.read_text().replace("\r\n", "\n")
+          sb_anchor = "  PlatformUpdateSmBiosTables (&SmBiosTables);\n"
+          sb_hook = (
+              sb_anchor
+              + "  mSmBiosType4.Table.MaxSpeed = 3187;\n"
+              + "  mSmBiosType4.Table.CurrentSpeed = 3187;\n"
+          )
+          if sb_hook in sbt:
+              print("SMBIOS Type 4 CPU speed override already present")
+          elif sb_anchor in sbt:
+              sb_c.write_text(sbt.replace(sb_anchor, sb_hook, 1))
+              print("Patched SMBIOS Type 4 CPU speed override: 3187 MHz")
+          else:
+              raise SystemExit("SmBiosTable.c: PlatformUpdateSmBiosTables anchor not found")
+
           # 6. Install authentic sheng.dtb (with splash_region) for ABL handoff
           dtb_dst = Path("uefi-src/Resources/DTBs")
           dtb_dst.mkdir(parents=True, exist_ok=True)
@@ -536,3 +585,18 @@ jobs:
           path: |
             winuefi/AcpiTables/*.aml
             out_uefi/*
+
+      - name: Publish UEFI images to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="uefi-3187"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out_uefi/*.img out_uefi/*.fd --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" out_uefi/*.img out_uefi/*.fd \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "UEFI-sheng SMBIOS 3187 MHz test build (untested)" \
+              --notes "Untested experimental build. SMBIOS Type 4 MaxSpeed/CurrentSpeed changed to 3187 MHz. Try on 12GB tablet with: fastboot boot UEFI-sheng-12gb.img (no partition writes)" \
+              --latest
+          fi
