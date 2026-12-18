@@ -406,4 +406,249 @@ DefinitionBlock ("", "SSDT", 2, "XIAOMI", "SHENGWIN", 0x00000003)
             Method (_STA, 0, NotSerialized) { Return (Zero) }
         }
     }
+
+
+    /* ==== Experimental: ACPI CPPC (_CPC) for Windows processor performance ==== */
+    /* Gives Windows a standard ACPI CPPC description of each SM8550 CPU cluster so that
+       processor performance / base frequency can be derived from firmware instead of
+       the static values reported through the platform PEP path.                    */
+    Scope (\_SB.SYSM.CLS0.CPU0)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            2016    // Nominal Frequency (2016 MHz)
+        })
+    }
+
+    Scope (\_SB.SYSM.CLS0.CPU1)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            2016    // Nominal Frequency (2016 MHz)
+        })
+    }
+
+    Scope (\_SB.SYSM.CLS0.CPU2)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            2016    // Nominal Frequency (2016 MHz)
+        })
+    }
+
+    Scope (\_SB.SYSM.CLS1.CPU0)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            2803    // Nominal Frequency (2803 MHz)
+        })
+    }
+
+    Scope (\_SB.SYSM.CLS1.CPU1)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            2803    // Nominal Frequency (2803 MHz)
+        })
+    }
+
+    Scope (\_SB.SYSM.CLS1.CPU2)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            2803    // Nominal Frequency (2803 MHz)
+        })
+    }
+
+    Scope (\_SB.SYSM.CLS1.CPU3)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            2803    // Nominal Frequency (2803 MHz)
+        })
+    }
+
+    Scope (\_SB.SYSM.CLS2.CPU0)
+    {
+        Name (_CPC, Package (0x17)
+        {
+            0x17,   // NumEntries
+            0x03,   // Revision (ACPI 6.3, with ReferencePerformance + Lowest/NominalFrequency)
+            0x64,   // Highest Performance  (100)
+            0x64,   // Nominal Performance  (100)
+            0x3C,   // Lowest Non-linear Performance (60)
+            0x0A,   // Lowest Performance   (10)
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
+            0x64,   // Reference Performance (100)
+            300,   // Lowest Frequency (300 MHz)
+            3187    // Nominal Frequency (3187 MHz)
+        })
+    }
 }

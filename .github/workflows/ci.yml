@@ -25,16 +25,6 @@ jobs:
             clang lld llvm nasm gcc-aarch64-linux-gnu git mkbootimg \
             mono-devel dosfstools mtools
 
-      - name: Dump DSDT/PPTT ASL for inspection (temporary)
-        run: |
-          cd winuefi/AcpiTables
-          iasl -d DSDT_MTP.aml 2>&1 | tail -5 || true
-          echo '=== DSDT_MTP.dsl ==='
-          cat DSDT_MTP.dsl || true
-          echo '=== PPTT hex ==='
-          xxd -p PPTT.aml | tr -d '\n' || true
-          echo
-
       - name: Verify Sheng ACPI SSDT & Host Unit Tests (ASan+UBSan)
         run: |
           iasl -p winuefi/AcpiTables/SSDT_Sheng winuefi/AcpiTables/SSDT_Sheng.asl
@@ -600,13 +590,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="uefi-3187"
+          TAG="uefi-cpc"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" out_uefi/*.img out_uefi/*.fd --clobber --repo "$GITHUB_REPOSITORY"
           else
             gh release create "$TAG" out_uefi/*.img out_uefi/*.fd \
               --repo "$GITHUB_REPOSITORY" \
-              --title "UEFI-sheng SMBIOS 3187 MHz test build (untested)" \
-              --notes "Untested experimental build. SMBIOS Type 4 MaxSpeed/CurrentSpeed changed to 3187 MHz. Try on 12GB tablet with: fastboot boot UEFI-sheng-12gb.img (no partition writes)" \
+              --title "UEFI-sheng ACPI _CPC test build (untested)" \
+              --notes "Untested experimental build. Adds ACPI _CPC (CPPC) objects to CPU devices in SSDT_Sheng with per-cluster NominalFrequency 2016/2803/3187 MHz, plus SMBIOS Type 4 MaxSpeed/CurrentSpeed=3187 MHz. Try on 12GB tablet with: fastboot boot UEFI-sheng-12gb.img (no partition writes)" \
               --latest
           fi
