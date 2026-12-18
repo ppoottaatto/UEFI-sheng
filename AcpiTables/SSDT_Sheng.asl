@@ -408,6 +408,15 @@ DefinitionBlock ("", "SSDT", 2, "XIAOMI", "SHENGWIN", 0x00000003)
     }
 
 
+    External (\_SB.SYSM.CLS0.CPU0, DeviceObj)
+    External (\_SB.SYSM.CLS0.CPU1, DeviceObj)
+    External (\_SB.SYSM.CLS0.CPU2, DeviceObj)
+    External (\_SB.SYSM.CLS1.CPU0, DeviceObj)
+    External (\_SB.SYSM.CLS1.CPU1, DeviceObj)
+    External (\_SB.SYSM.CLS1.CPU2, DeviceObj)
+    External (\_SB.SYSM.CLS1.CPU3, DeviceObj)
+    External (\_SB.SYSM.CLS2.CPU0, DeviceObj)
+
     /* ==== Experimental: ACPI CPPC (_CPC) for Windows processor performance ==== */
     /* Gives Windows a standard ACPI CPPC description of each SM8550 CPU cluster so that
        processor performance / base frequency can be derived from firmware instead of
