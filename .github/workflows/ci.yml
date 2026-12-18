@@ -25,6 +25,16 @@ jobs:
             clang lld llvm nasm gcc-aarch64-linux-gnu git mkbootimg \
             mono-devel dosfstools mtools
 
+      - name: Dump DSDT/PPTT ASL for inspection (temporary)
+        run: |
+          cd winuefi/AcpiTables
+          iasl -d DSDT_MTP.aml 2>&1 | tail -5 || true
+          echo '=== DSDT_MTP.dsl ==='
+          cat DSDT_MTP.dsl || true
+          echo '=== PPTT hex ==='
+          xxd -p PPTT.aml | tr -d '\n' || true
+          echo
+
       - name: Verify Sheng ACPI SSDT & Host Unit Tests (ASan+UBSan)
         run: |
           iasl -p winuefi/AcpiTables/SSDT_Sheng winuefi/AcpiTables/SSDT_Sheng.asl
